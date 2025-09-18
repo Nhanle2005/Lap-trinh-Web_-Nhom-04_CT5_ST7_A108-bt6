@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+	version="6.0">
+
+	<!-- Trang vào đầu tiên -->
+	<welcome-file-list>
+		<welcome-file>nhan.jsp</welcome-file>
+	</welcome-file-list>
+
+	<!-- Biến cấu hình (tuỳ chọn) -->
+	<context-param>
+		<param-name>UPLOAD_DIR</param-name>
+		<param-value>/uploads</param-value>
+	</context-param>
+
+	<!-- AuthFilter: bắt đăng nhập cho /profile và toàn bộ /admin/* -->
+	<filter>
+		<filter-name>authFilter</filter-name>
+		<filter-class>Config.AuthFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>authFilter</filter-name>
+		<url-pattern>/profile</url-pattern>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>authFilter</filter-name>
+		<url-pattern>/admin/*</url-pattern>
+	</filter-mapping>
+
+	<!-- AdminFilter: chỉ cho phép roleId=3 truy cập /admin/* -->
+	<filter>
+		<filter-name>adminFilter</filter-name>
+		<filter-class>Config.AdminFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>adminFilter</filter-name>
+		<url-pattern>/admin/*</url-pattern>
+	</filter-mapping>
+
+	<!-- KHÔNG dùng Sitemesh trên Tomcat 10 (Jakarta) để tránh
+	javax.NoClassDefFoundError -->
+</web-app>
